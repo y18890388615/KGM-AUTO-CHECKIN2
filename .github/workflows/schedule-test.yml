@@ -1,0 +1,13 @@
+name: schedule-test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: print trigger time
+        run: echo "fired at $(date -u)"
